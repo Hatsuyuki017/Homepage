@@ -18,9 +18,9 @@ window.SITE = {
   location: { en: 'Adelaide, Australia', zh: '澳大利亚 · 阿德莱德' },
   email: 'a3220954@adelaide.edu.au',
   github: 'https://github.com/Hatsuyuki017',
-  // The CV gives the LinkedIn name only ("Junzhou (Thomas) Shang"), not a URL.
-  // Paste the profile URL here and the icon appears automatically.
-  linkedin: ''
+  // Leave a link empty ('') to hide its icon.
+  linkedin: 'https://www.linkedin.com/in/junzhou-shang-757831423/',
+  orcid: 'https://orcid.org/0009-0000-0199-3807'
 };
 
 /* News: dated milestones from the CV, newest first.
