@@ -37,6 +37,7 @@
   var ICONS = {
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18v13H3zM3 6l9 7 9-7"/></svg>',
     github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+    orcid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM7.37 4.38a.94.94 0 1 1 0 1.88.94.94 0 0 1 0-1.88zM6.6 7.76h1.53v10.21H6.6zm3.76 0h4.13c3.94 0 5.67 2.81 5.67 5.11 0 2.5-1.95 5.11-5.65 5.11h-4.15zm1.53 1.37v7.47h2.43c3.47 0 4.26-2.63 4.26-3.73 0-1.8-1.15-3.74-4.33-3.74z"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>'
   };
 
@@ -47,7 +48,7 @@
     mail.innerHTML = ICONS.mail;
     mail.appendChild(el('span', null, SITE.email));
     box.appendChild(mail);
-    [['github', SITE.github, 'GitHub'], ['linkedin', SITE.linkedin, 'LinkedIn']].forEach(function (l) {
+    [['github', SITE.github, 'GitHub'], ['linkedin', SITE.linkedin, 'LinkedIn'], ['orcid', SITE.orcid, 'ORCID']].forEach(function (l) {
       if (!l[1]) return;
       var a = el('a', 'links__icon');
       a.href = l[1]; a.target = '_blank'; a.rel = 'noreferrer'; a.title = l[2]; a.setAttribute('aria-label', l[2]);
