@@ -111,11 +111,17 @@
       meta.appendChild(el('span', null, t(r.period)));
       body.appendChild(meta);
       var desc = el('div', 'entry__desc');
+      desc.id = 'entry-desc-' + i;
+      desc.setAttribute('aria-hidden', 'true');
+      desc.inert = true;
+      btn.setAttribute('aria-controls', desc.id);
       desc.appendChild(el('p', null, t(r.desc)));
       body.appendChild(desc);
       btn.addEventListener('click', function () {
         var open = entry.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', String(open));
+        desc.setAttribute('aria-hidden', String(!open));
+        desc.inert = !open;
       });
       entry.appendChild(body);
       box.appendChild(entry);
