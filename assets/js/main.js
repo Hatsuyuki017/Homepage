@@ -200,16 +200,14 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Light on the water: follows the cursor across the blue field */
-  var hero = document.querySelector('.hero');
+  /* Light on the water: follows the cursor across the whole field */
   var light = document.querySelector('.hero__light');
-  hero.addEventListener('mousemove', function (e) {
-    var r = hero.getBoundingClientRect();
-    light.style.setProperty('--x', (e.clientX - r.left) + 'px');
-    light.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  document.addEventListener('mousemove', function (e) {
+    light.style.setProperty('--x', e.clientX + 'px');
+    light.style.setProperty('--y', e.clientY + 'px');
     light.style.opacity = '1';
-  });
-  hero.addEventListener('mouseleave', function () { light.style.opacity = '0'; });
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', function () { light.style.opacity = '0'; });
 
   /* Fade sections in as they enter the viewport */
   var items = document.querySelectorAll('.reveal');
