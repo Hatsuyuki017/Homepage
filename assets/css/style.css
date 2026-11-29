@@ -165,8 +165,8 @@ html[data-palette="zima-blue"] .hero__motif { display: none; }
 .hero__frame { position: relative; z-index: 0; }
 .hero__frame img { position: relative; }
 .hero__icon { display: none; position: absolute; z-index: -1; --icon: 220px; width: var(--icon); height: var(--icon);
-  /* the centre of the blue face square (11.985, 10.43 of 24) sits on the corner of the photo's shadow, so exactly its upper-left quarter is hidden */
-  right: calc(-10px - var(--icon) * (24 - 11.985) / 24); bottom: calc(-10px - var(--icon) * (24 - 10.43) / 24); pointer-events: none; }
+  /* the corner of the photo's shadow sits on the golden-section point of the blue face square (rect 9.89,8.41 4.19x4.04 of 24): 61.8% across, 61.8% down = (12.479, 10.907) */
+  right: calc(-10px - var(--icon) * (24 - 12.479) / 24); bottom: calc(-10px - var(--icon) * (24 - 10.907) / 24); pointer-events: none; }
 .hero__icon svg { width: 100%; height: 100%; display: block; }
 html[data-palette="zima-blue"] .hero__icon { display: block; }
 .hero__photo figcaption { margin-top: 22px; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
