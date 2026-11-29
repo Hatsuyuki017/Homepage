@@ -88,8 +88,7 @@
   function size() {
     W = html.clientWidth; H = window.innerHeight;
     var gap = W >= 900 ? 28 : 12;
-    var nav = parseFloat(getComputedStyle(html).getPropertyValue('--nav-h')) || 60;
-    L = gap; R = W - gap; T = nav + gap; B = H - gap;
+    L = gap; R = W - gap; T = gap; B = H - gap;
     TILE = W >= 600 ? 36 : 28;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     rim.setAttribute('d', 'M' + L + ' ' + T + 'H' + R + 'V' + B + 'H' + L + 'Z');
