@@ -441,6 +441,33 @@ html.scheme-open { overflow: hidden; }
 .peek__foot i { width: 16px; height: 5px; }
 .peek__foot em { margin-left: auto; width: 40px; height: 4px; background: color-mix(in srgb, var(--ink) 50%, transparent); }
 
+/* ---------- Fonts: Stylish-Calendar's Typography setting, as a menu under the nav ----------
+   The section heading, hint and plan cards are the calendar's own (.sheet__section > h4,
+   .field__hint, .fplans); only the corners are squared, as everywhere on this page. */
+.tsheet {
+  position: fixed; z-index: 170; top: calc(var(--nav-h) + 6px);
+  right: max(24px, calc((100vw - var(--wrap)) / 2 + 24px));
+  width: min(470px, calc(100vw - 32px)); max-height: calc(100vh - var(--nav-h) - 18px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 17px 18px 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 0 24px 60px -18px color-mix(in srgb, var(--p-ink) 46%, transparent);
+  font-size: 16px; line-height: 1.5;
+}
+.tsheet[hidden] { display: none; }
+.tsheet__title { margin: 0 0 12px; font-size: .625rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-52); }
+.tsheet__hint { margin: 0 0 12px; font-size: .78rem; color: var(--ink-38); font-style: italic; }
+.fplans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
+.fplan { display: flex; flex-direction: column; gap: 3px; text-align: left; cursor: pointer; min-width: 0; font: inherit; color: var(--ink);
+         padding: 11px 12px 12px; border: 1px solid var(--rule); border-radius: 0;
+         background: var(--surface); transition: border-color .16s, box-shadow .16s, transform .16s; }
+.fplan:hover { border-color: var(--ink-52); transform: translateY(-2px); box-shadow: 0 4px 18px -6px color-mix(in srgb, var(--p-ink) 34%, transparent); }
+.fplan.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.fplan:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fplan__spec { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.01em; min-width: 0; overflow-wrap: anywhere; }
+.fplan__name { font-size: .84rem; font-weight: 600; margin-top: 2px; }
+.fplan__note { font-family: var(--mono); font-size: .58rem; line-height: 1.5; color: var(--ink-38); }
+.nav__type[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+@media (max-width: 520px) { .tsheet { right: 16px; } }
+
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease-out, transform .6s ease-out; }
 .reveal.is-in { opacity: 1; transform: none; }
