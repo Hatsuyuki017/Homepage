@@ -98,14 +98,6 @@ html.scheme-open .nav { background: var(--field); border-bottom-color: var(--lin
   min-height: 100vh; display: flex; align-items: center;
   padding: calc(var(--nav-h) + 56px) 0 72px;
 }
-/* the pool seen from straight above: joints running toward a smaller floor */
-.hero::before {
-  content: ''; position: absolute; right: -60px; bottom: -40px; width: 520px; height: 680px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 184' fill='none' stroke='%23fff' stroke-width='.7'%3E%3Crect x='22.5' y='28.6' width='95' height='126.7' fill='%23fff' fill-opacity='.07' stroke='none'/%3E%3Cpath d='M4 4h132v176H4zM9.8 11.8h120.3v160.4H9.8zM14.7 18.3h110.5v147.3H14.7zM18.9 23.9h102.2v136.3H18.9zM22.5 28.6h95v126.7h-95zM4 4l18.5 24.6M4 180l18.5-24.6M136 4l-18.5 24.6M136 180l-18.5-24.6M26 4l12.3 24.6M48 4l6.2 24.6M70 4v24.6M92 4l-6.2 24.6M114 4l-12.3 24.6M26 180l12.3-24.6M48 180l6.2-24.6M70 180v-24.6M92 180l-6.2-24.6M114 180l-12.3-24.6M4 37l18.5 15.4M4 70l18.5 6.2M4 103l18.5-3.1M4 136l18.5-12.3M136 37l-18.5 15.4M136 70l-18.5 6.2M136 103l-18.5-3.1M136 136l-18.5-12.3' stroke-opacity='.55'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: .55; pointer-events: none;
-  /* fades out before the hero ends, so the drawing never shows a cut edge */
-  -webkit-mask-image: linear-gradient(#000 55%, transparent 92%); mask-image: linear-gradient(#000 55%, transparent 92%);
-}
 /* the scheme's texture over the whole field (Zima Blue: white tile joints) */
 .field > .hero__tex, .field > .hero__light { position: fixed; }
 .hero__tex {
@@ -120,7 +112,6 @@ html.scheme-open .nav { background: var(--field); border-bottom-color: var(--lin
 .hero__motif { position: absolute; right: 4%; bottom: 8%; width: 420px; height: 420px; color: var(--ink); opacity: .1; pointer-events: none; }
 .hero__motif svg { width: 100%; height: 100%; stroke-width: .6; }
 html[data-palette="zima-blue"] .hero__motif { display: none; }
-html:not([data-palette="zima-blue"]) .hero::before { display: none; }
 .hero__light {
   position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
   background: radial-gradient(320px circle at var(--x, -999px) var(--y, -999px), rgba(255,255,255,.32), transparent 75%);
@@ -157,6 +148,19 @@ html:not([data-palette="zima-blue"]) .hero::before { display: none; }
   border: 1px solid var(--ink); padding: 10px;
   box-shadow: 10px 10px 0 0 var(--ink);
 }
+/* Zima Blue: the pool seen from straight above (Quizzz's drawing, unchanged), set so
+   that its floor is the photograph. The walls' tile joints run out from the four
+   edges of the photo to the rim. The floor's inner rectangle in the 140 x 184
+   drawing is x 22.5..117.5, y 28.6..155.3, hence the offsets below. */
+.hero__frame { position: relative; isolation: isolate; }
+html[data-palette="zima-blue"] .hero__frame::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: -23.684%; width: 147.368%; top: -22.573%; height: 145.225%;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 140 184%22 preserveAspectRatio=%22none%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%22.7%22%3E%3Crect x=%2222.5%22 y=%2228.6%22 width=%2295%22 height=%22126.7%22 fill=%22%23fff%22 fill-opacity=%22.07%22 stroke=%22none%22/%3E%3Cpath d=%22M4 4h132v176h-132zM7.1 8.1h125.9v167.8h-125.9zM9.8 11.8h120.3v160.4h-120.3zM12.4 15.2h115.2v153.6h-115.2zM14.7 18.3h110.5v147.3h-110.5zM16.9 21.2h106.2v141.6h-106.2zM18.9 23.9h102.2v136.3h-102.2zM20.8 26.3h98.5v131.3h-98.5zM22.5 28.6h95v126.7h-95zM4 4L22.5 28.6M4 180L22.5 155.4M15 4L30.4 28.6M15 180L30.4 155.4M26 4L38.3 28.6M26 180L38.3 155.4M37 4L46.2 28.6M37 180L46.2 155.4M48 4L54.2 28.6M48 180L54.2 155.4M59 4L62.1 28.6M59 180L62.1 155.4M70 4L70 28.6M70 180L70 155.4M81 4L77.9 28.6M81 180L77.9 155.4M92 4L85.8 28.6M92 180L85.8 155.4M103 4L93.8 28.6M103 180L93.8 155.4M114 4L101.7 28.6M114 180L101.7 155.4M125 4L109.6 28.6M125 180L109.6 155.4M136 4L117.5 28.6M136 180L117.5 155.4M4 15L22.5 36.6M136 15L117.5 36.6M4 26L22.5 44.5M136 26L117.5 44.5M4 37L22.5 52.4M136 37L117.5 52.4M4 48L22.5 60.3M136 48L117.5 60.3M4 59L22.5 68.2M136 59L117.5 68.2M4 70L22.5 76.2M136 70L117.5 76.2M4 81L22.5 84.1M136 81L117.5 84.1M4 92L22.5 92M136 92L117.5 92M4 103L22.5 99.9M136 103L117.5 99.9M4 114L22.5 107.8M136 114L117.5 107.8M4 125L22.5 115.8M136 125L117.5 115.8M4 136L22.5 123.7M136 136L117.5 123.7M4 147L22.5 131.6M136 147L117.5 131.6M4 158L22.5 139.5M136 158L117.5 139.5M4 169L22.5 147.4M136 169L117.5 147.4%22 stroke-opacity=%22.58%22/%3E%3Cpath d=%22M30.4 28.6v126.7M38.3 28.6v126.7M46.2 28.6v126.7M54.2 28.6v126.7M62.1 28.6v126.7M70 28.6v126.7M77.9 28.6v126.7M85.8 28.6v126.7M93.8 28.6v126.7M101.7 28.6v126.7M109.6 28.6v126.7M22.5 36.6h95M22.5 44.5h95M22.5 52.4h95M22.5 60.3h95M22.5 68.2h95M22.5 76.2h95M22.5 84.1h95M22.5 92h95M22.5 99.9h95M22.5 107.8h95M22.5 115.8h95M22.5 123.7h95M22.5 131.6h95M22.5 139.5h95M22.5 147.4h95%22 stroke-opacity=%22.26%22/%3E%3Crect x=%221%22 y=%220%22 width=%22137.9%22 height=%22183.9%22 stroke-opacity=%22.85%22 stroke-width=%221.4%22/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+html[data-palette="zima-blue"] .hero__grid { gap: 104px; }
+html[data-palette="zima-blue"] .hero__photo { margin: 70px 0; }
+html[data-palette="zima-blue"] .hero__photo figcaption { margin-top: 110px; }
 .hero__photo figcaption { margin-top: 22px; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
 
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -173,7 +177,9 @@ html:not([data-palette="zima-blue"]) .hero::before { display: none; }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; gap: 40px; }
   .hero__photo { max-width: 260px; order: -1; }
-  .hero::before { width: 320px; height: 420px; opacity: .35; }
+  html[data-palette="zima-blue"] .hero__grid { gap: 24px; }
+  html[data-palette="zima-blue"] .hero__photo { margin: 60px 0 0 62px; }
+  html[data-palette="zima-blue"] .hero__photo figcaption { margin-top: 96px; }
   .hero__motif { width: 260px; height: 260px; }
 }
 @media (max-width: 520px) { .hero__aff { flex-direction: column; align-items: flex-start; } .hero__about { font-size: 1.05rem; line-height: 1.75; } }
@@ -338,6 +344,8 @@ html.scheme-open { overflow: hidden; }
 .pnow__meta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 10px; }
 .pnow__sw { display: inline-flex; height: 14px; border: 1px solid var(--ink); overflow: hidden; }
 .pnow__sw i { width: 22px; }
+.pnow__default { margin-left: auto; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; padding: 4px 10px; border: 1px solid var(--ink); background: #16B8F3; color: #0B0B0C; cursor: pointer; }
+.pnow__default:hover, .pnow__default:focus-visible { background: #0B0B0C; color: #fff; outline: none; }
 .pnow__tag { display: inline-block; padding: 2px 8px; border: 1px solid var(--rule); font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-70); background: var(--surface-2); white-space: nowrap; }
 
 /* filters */
