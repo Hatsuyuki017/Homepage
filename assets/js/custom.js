@@ -9,14 +9,17 @@
 (function (root) {
   'use strict';
   var doc = root.document, html = doc.documentElement;
-  var DEFAULT = 'zima-blue', KEY = 'palette';
+  var DEFAULT = 'zima-blue', KEY = 'scheme';
+  /* Choices saved under the first key ('palette') are dropped, so every visitor
+     opens in Zima Blue once more; a choice made from now on is kept under KEY. */
+  try { localStorage.removeItem('palette'); } catch (e) { /* storage unavailable */ }
   /* Wording as in Quizzz's i18n.js (pal.*, palette.sub). */
   var TEXT = {
     en: {
       title: 'Colour schemes', sub: '{n} palettes. Hover for a sample, click to switch', current: 'In use',
       group: 'Collection', hue: 'Hue', style: 'Style', paper: 'Paper', search: 'Search', searchPh: 'A name, a source, a word in a note',
       all: 'All', count: '{n} of {total}', reset: 'Clear filters', empty: 'No palette matches these filters', light: 'Light paper', dark: 'Dark paper',
-      loading: 'Loading palettes…', close: 'Close', pill: 'Academic Homepage',
+      loading: 'Loading palettes…', toDefault: 'Back to Zima Blue (default)', close: 'Close', pill: 'Academic Homepage',
       g: { ledger: 'Originals', rock: 'Rock albums', anime: 'Anime', classical: 'Classical antiquity', renaissance: 'Renaissance', film: 'Film',
            china: 'Classical China', japan: 'Traditional Japan', place: 'Places', book: 'Literature', game: 'Games', people: 'People' },
       h: { neutral: 'Neutral', brown: 'Brown', red: 'Red', orange: 'Orange', yellow: 'Yellow', green: 'Green', cyan: 'Cyan', blue: 'Blue', purple: 'Purple', pink: 'Pink' },
@@ -26,7 +29,7 @@
       title: '配色', sub: '{n} 套配色，悬停看小样，点选换上', current: '正在使用',
       group: '系列', hue: '色系', style: '风格', paper: '纸色', search: '搜索', searchPh: '名称、出处或小传里的词',
       all: '全部', count: '{n} / {total} 套', reset: '清除筛选', empty: '没有符合条件的配色', light: '浅色纸', dark: '深色纸',
-      loading: '正在载入配色…', close: '关闭', pill: '学术主页',
+      loading: '正在载入配色…', toDefault: '恢复默认（齐马蓝）', close: '关闭', pill: '学术主页',
       g: { ledger: '账簿原色', rock: '摇滚唱片', anime: '日本动画', classical: '西方古典', renaissance: '文艺复兴', film: '电影',
            china: '中国古典', japan: '日本传统', place: '地域风情', book: '文学', game: '游戏', people: '人物' },
       h: { neutral: '黑白灰', brown: '棕', red: '红', orange: '橙', yellow: '黄', green: '绿', cyan: '青', blue: '蓝', purple: '紫', pink: '粉' },
@@ -55,7 +58,7 @@
     if (loading) return loading;
     loading = new Promise(function (ok, fail) {
       var s = doc.createElement('script');
-      s.src = 'assets/js/palettes.js?v=3';
+      s.src = 'assets/js/palettes.js?v=7';
       s.onload = function () { ok(); };
       s.onerror = function () { loading = null; fail(); };
       doc.head.appendChild(s);
@@ -132,7 +135,8 @@
       esc(a) + (a !== p.src ? ' · ' + esc(p.src) : '') + '</span></div>' +
       '<div class="pnow__body"><p class="pnow__bio">' + esc(note(p)) + '</p><div class="pnow__meta"><span class="pnow__sw">' + swatch([p.bg].concat(p.cats)) + '</span>' +
       '<span class="pnow__tag">' + esc(t.g[p.g]) + '</span><span class="pnow__tag">' + esc(t.h[p.h]) + '</span><span class="pnow__tag">' + esc(t.s[p.s]) +
-      '</span><span class="pnow__tag">' + esc(p.dark ? t.dark : t.light) + '</span></div></div>';
+      '</span><span class="pnow__tag">' + esc(p.dark ? t.dark : t.light) + '</span>' +
+      (p.id === DEFAULT ? '' : '<button type="button" class="pnow__default" data-scheme="' + DEFAULT + '">' + esc(t.toDefault) + '</button>') + '</div></div>';
   }
   function renderFilters() {
     var t = tx(), ps = all();
@@ -217,6 +221,13 @@
     state = { g: 'all', h: 'all', s: 'all', d: 'all', q: '' };
     search.value = '';
     renderFilters(); renderList();
+  });
+  nowBox.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-scheme]');
+    if (!b) return;
+    var x = e.clientX, y = e.clientY;
+    if (!e.detail) { var r = b.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    switchTo(b.getAttribute('data-scheme'), x, y);
   });
   list.addEventListener('click', function (e) {
     var b = e.target.closest('[data-scheme]');
