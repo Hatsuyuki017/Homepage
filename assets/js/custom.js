@@ -55,7 +55,7 @@
     if (loading) return loading;
     loading = new Promise(function (ok, fail) {
       var s = doc.createElement('script');
-      s.src = 'assets/js/palettes.js?v=2';
+      s.src = 'assets/js/palettes.js?v=3';
       s.onload = function () { ok(); };
       s.onerror = function () { loading = null; fail(); };
       doc.head.appendChild(s);
@@ -176,10 +176,15 @@
   function render() { renderChrome(); renderNow(); renderFilters(); renderList(); }
 
   function isOpen() { return !panel.hidden; }
+  /* While the view is open, the page behind it is inert (the nav stays live, so Custom still closes it). */
+  var behind = [doc.querySelector('main'), doc.querySelector('footer')];
+  function setInert(on) { behind.forEach(function (n) { if (n) { n.inert = on; if (on) n.setAttribute('aria-hidden', 'true'); else n.removeAttribute('aria-hidden'); } }); }
   function open() {
     panel.hidden = false;
     html.classList.add('scheme-open');
+    setInert(true);
     btn.setAttribute('aria-expanded', 'true');
+    $('schemeClose').focus();
     renderChrome();
     if (!(root.QL && root.QL.PALETTES)) list.innerHTML = '<p class="scheme__loading">' + esc(tx().loading) + '</p>';
     load().then(function () {
@@ -192,6 +197,7 @@
     if (!isOpen()) return;
     panel.hidden = true;
     html.classList.remove('scheme-open');
+    setInert(false);
     btn.setAttribute('aria-expanded', 'false');
     hidePeek();
     if (refocus) btn.focus();

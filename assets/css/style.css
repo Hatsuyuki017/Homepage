@@ -337,6 +337,7 @@ html.scheme-open { overflow: hidden; }
 .pfilter__count { font-size: .66rem; color: var(--ink-52); letter-spacing: .04em; }
 .pfilter__reset { all: unset; cursor: pointer; font-size: .7rem; color: var(--ink-70); border-bottom: 1px solid var(--ink-38); }
 .pfilter__reset[hidden] { display: none; }
+.pfilter__reset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pfilter__reset:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* the cards, grouped by collection */
