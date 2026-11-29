@@ -58,7 +58,7 @@
     if (loading) return loading;
     loading = new Promise(function (ok, fail) {
       var s = doc.createElement('script');
-      s.src = 'assets/js/palettes.js?v=7';
+      s.src = 'assets/js/palettes.js?v=9';
       s.onload = function () { ok(); };
       s.onerror = function () { loading = null; fail(); };
       doc.head.appendChild(s);
