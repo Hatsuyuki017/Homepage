@@ -487,3 +487,9 @@ html[lang="zh-CN"] .hero__name { font-size: clamp(2.3rem, 5.6vw, 4.3rem); }
   .pill__dot::after, .news__item.is-latest .news__node::after { animation: none; }
   * { transition-duration: 0s !important; }
 }
+
+/* Zima Blue: the pool's rim runs across the top of the window, behind the nav.
+   Nav items sit on small plates of the field colour so the line passes behind
+   them rather than through their letters. */
+html[data-palette="zima-blue"] .nav__links a:not(:hover),
+html[data-palette="zima-blue"] .nav__lang:not(:hover):not([aria-expanded="true"]) { background: var(--field); }
