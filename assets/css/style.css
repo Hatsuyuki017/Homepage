@@ -100,14 +100,19 @@ html.scheme-open .nav { background: var(--field); border-bottom-color: var(--lin
 }
 /* the scheme's texture over the whole field (Zima Blue: white tile joints) */
 .field > .hero__tex, .field > .hero__light { position: fixed; }
-/* Zima Blue: the whole page is a pool seen from straight above. The rim is the
-   edge of the window; the walls' rings and tile joints run in to the floor,
-   which is the page. pool.js redraws them as you scroll, so the vanishing
-   point travels down the pool with you. Lines from Quizzz's pool drawing. */
+/* Zima Blue: the whole page is a pool seen from straight above. The rim sits a
+   little inside the window; the walls' rings and tile joints run in to the floor,
+   which is tiled and carries the page. pool.js redraws them as you scroll:
+   the vanishing point travels down the pool and the floor tiles slide by. Lines from Quizzz's pool drawing. */
 .pool { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
 html[data-palette="zima-blue"] .pool { display: block; }
 .pool path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
-.pool__floor { fill: #fff; fill-opacity: .05; stroke: none; }
+.pool__tiles { stroke-opacity: .3; stroke-width: 1; }
+.pool__walls { stroke-opacity: .4; stroke-width: 1; }
+.pool__edge { stroke-opacity: .55; stroke-width: 1.2; }
+.pool__rim { stroke-opacity: .6; stroke-width: 2.5; }
+/* in Zima Blue the pool's own floor tiles replace the flat tile grid */
+html[data-palette="zima-blue"] .field > .hero__tex { display: none; }
 .hero__tex {
   position: absolute; inset: 0; pointer-events: none;
   background-image: var(--tex, none); background-size: var(--tex-size, auto); background-position: var(--tex-pos, 0 0);
