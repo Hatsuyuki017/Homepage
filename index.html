@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="zima-blue" data-tex="tiles">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +11,22 @@
   <meta property="og:image" content="https://hatsuyuki017.github.io/Homepage/assets/img/profile.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#16B8F3">
+  <script>
+    /* Repaint in the scheme chosen last time before anything is drawn (see assets/js/custom.js). */
+    try {
+      (function (p, el) {
+        if (!p || !p.id || p.id === 'zima-blue') return;
+        [p.bg, p.ink].concat(p.cats).forEach(function (c, i) { el.style.setProperty(['--p-bg', '--p-ink', '--p-a', '--p-b', '--p-c', '--p-d', '--p-e'][i], c); });
+        el.setAttribute('data-palette', p.id); el.setAttribute('data-tex', p.tex);
+        if (p.dark) el.setAttribute('data-paper', 'dark');
+      })(JSON.parse(localStorage.getItem('palette') || 'null'), document.documentElement);
+    } catch (e) { /* storage unavailable */ }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316B8F3'/><rect x='9' y='9' width='14' height='14' fill='white' stroke='%230B0B0C' stroke-width='2'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -32,13 +44,18 @@
         <a href="#background" data-i18n="nav.background">Background</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
       </nav>
-      <button class="nav__lang" id="lang" type="button" aria-label="Switch language">ZH</button>
+      <div class="nav__tools">
+        <button class="nav__lang" id="lang" type="button" aria-label="Switch language">ZH</button>
+        <button class="nav__lang nav__custom" id="custom" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="scheme">Custom</button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Hero: the blue field, with the pool's tile joints behind it -->
     <section class="hero" id="about">
+      <div class="hero__tex" aria-hidden="true"></div>
+      <div class="hero__motif" id="heroMotif" aria-hidden="true"></div>
       <div class="hero__light" aria-hidden="true"></div>
       <div class="wrap hero__grid reveal">
         <div class="hero__text">
@@ -99,7 +116,21 @@
     </div>
   </footer>
 
+  <!-- Custom: every colour scheme from Hatsuyuki017/Quizzz, filled in by custom.js -->
+  <div class="scheme" id="scheme" role="dialog" aria-modal="false" aria-labelledby="schemeTitle" hidden>
+    <div class="scheme__head">
+      <p class="scheme__title mono" id="schemeTitle"></p>
+      <input class="scheme__search mono" id="schemeSearch" type="search" autocomplete="off" spellcheck="false">
+      <span class="scheme__count mono" id="schemeCount"></span>
+      <button class="scheme__close" id="schemeClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="scheme__groups" id="schemeGroups"></div>
+    <div class="scheme__list" id="schemeList"></div>
+  </div>
+  <div class="peek pal-scope" id="peek" aria-hidden="true"></div>
+
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 </body>
 </html>
