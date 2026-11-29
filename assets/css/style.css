@@ -100,6 +100,14 @@ html.scheme-open .nav { background: var(--field); border-bottom-color: var(--lin
 }
 /* the scheme's texture over the whole field (Zima Blue: white tile joints) */
 .field > .hero__tex, .field > .hero__light { position: fixed; }
+/* Zima Blue: the whole page is a pool seen from straight above. The rim is the
+   edge of the window; the walls' rings and tile joints run in to the floor,
+   which is the page. pool.js redraws them as you scroll, so the vanishing
+   point travels down the pool with you. Lines from Quizzz's pool drawing. */
+.pool { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+html[data-palette="zima-blue"] .pool { display: block; }
+.pool path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; }
+.pool__floor { fill: #fff; fill-opacity: .05; stroke: none; }
 .hero__tex {
   position: absolute; inset: 0; pointer-events: none;
   background-image: var(--tex, none); background-size: var(--tex-size, auto); background-position: var(--tex-pos, 0 0);
@@ -148,20 +156,6 @@ html[data-palette="zima-blue"] .hero__motif { display: none; }
   border: 1px solid var(--ink); padding: 10px;
   box-shadow: 10px 10px 0 0 var(--ink);
 }
-/* Zima Blue: the pool seen from straight above (Quizzz's drawing, redrawn with its
-   rings and tile joints at about 1.5x the density, lines lighter), set so
-   that its floor is the photograph. The walls' tile joints run out from the four
-   edges of the photo to the rim. The floor's inner rectangle in the 140 x 184
-   drawing is x 22.5..117.5, y 28.6..155.3, hence the offsets below. */
-.hero__frame { position: relative; isolation: isolate; }
-html[data-palette="zima-blue"] .hero__frame::before {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  left: -23.684%; width: 147.368%; top: -22.573%; height: 145.225%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 184' preserveAspectRatio='none' fill='none' stroke='%23fff' stroke-width='.55'%3E%3Crect x='22.5' y='28.6' width='95' height='126.7' fill='%23fff' fill-opacity='.06' stroke='none'/%3E%3Cpath d='M4 4h132v176h-132zM6.07 6.76h127.86v170.48h-127.86zM8.01 9.33h123.98v165.32h-123.98zM9.81 11.72h120.38v160.52h-120.38zM11.54 14.02h116.93v155.92h-116.93zM13.16 16.19h113.67v151.58h-113.67zM14.69 18.22h110.61v147.5h-110.61zM16.16 20.17h107.68v143.59h-107.68zM17.56 22.03h104.88v139.86h-104.88zM18.89 23.8h102.22v136.31h-102.22zM20.16 25.49h99.67v132.93h-99.67zM21.37 27.09h97.27v129.72h-97.27zM22.5 28.6h95v126.7h-95zM4 4L22.5 28.6M4 180L22.5 155.3M11.33 4L27.78 28.6M11.33 180L27.78 155.3M18.67 4L33.06 28.6M18.67 180L33.06 155.3M26 4L38.33 28.6M26 180L38.33 155.3M33.33 4L43.61 28.6M33.33 180L43.61 155.3M40.67 4L48.89 28.6M40.67 180L48.89 155.3M48 4L54.17 28.6M48 180L54.17 155.3M55.33 4L59.44 28.6M55.33 180L59.44 155.3M62.67 4L64.72 28.6M62.67 180L64.72 155.3M70 4L70 28.6M70 180L70 155.3M77.33 4L75.28 28.6M77.33 180L75.28 155.3M84.67 4L80.56 28.6M84.67 180L80.56 155.3M92 4L85.83 28.6M92 180L85.83 155.3M99.33 4L91.11 28.6M99.33 180L91.11 155.3M106.67 4L96.39 28.6M106.67 180L96.39 155.3M114 4L101.67 28.6M114 180L101.67 155.3M121.33 4L106.94 28.6M121.33 180L106.94 155.3M128.67 4L112.22 28.6M128.67 180L112.22 155.3M136 4L117.5 28.6M136 180L117.5 155.3M4 11.33L22.5 33.88M136 11.33L117.5 33.88M4 18.67L22.5 39.16M136 18.67L117.5 39.16M4 26L22.5 44.44M136 26L117.5 44.44M4 33.33L22.5 49.72M136 33.33L117.5 49.72M4 40.67L22.5 55M136 40.67L117.5 55M4 48L22.5 60.28M136 48L117.5 60.28M4 55.33L22.5 65.55M136 55.33L117.5 65.55M4 62.67L22.5 70.83M136 62.67L117.5 70.83M4 70L22.5 76.11M136 70L117.5 76.11M4 77.33L22.5 81.39M136 77.33L117.5 81.39M4 84.67L22.5 86.67M136 84.67L117.5 86.67M4 92L22.5 91.95M136 92L117.5 91.95M4 99.33L22.5 97.23M136 99.33L117.5 97.23M4 106.67L22.5 102.51M136 106.67L117.5 102.51M4 114L22.5 107.79M136 114L117.5 107.79M4 121.33L22.5 113.07M136 121.33L117.5 113.07M4 128.67L22.5 118.35M136 128.67L117.5 118.35M4 136L22.5 123.62M136 136L117.5 123.62M4 143.33L22.5 128.9M136 143.33L117.5 128.9M4 150.67L22.5 134.18M136 150.67L117.5 134.18M4 158L22.5 139.46M136 158L117.5 139.46M4 165.33L22.5 144.74M136 165.33L117.5 144.74M4 172.67L22.5 150.02M136 172.67L117.5 150.02' stroke-opacity='.4'/%3E%3Cpath d='M27.78 28.6v126.7M33.06 28.6v126.7M38.33 28.6v126.7M43.61 28.6v126.7M48.89 28.6v126.7M54.17 28.6v126.7M59.44 28.6v126.7M64.72 28.6v126.7M70 28.6v126.7M75.28 28.6v126.7M80.56 28.6v126.7M85.83 28.6v126.7M91.11 28.6v126.7M96.39 28.6v126.7M101.67 28.6v126.7M106.94 28.6v126.7M112.22 28.6v126.7M22.5 33.88h95M22.5 39.16h95M22.5 44.44h95M22.5 49.72h95M22.5 55h95M22.5 60.28h95M22.5 65.55h95M22.5 70.83h95M22.5 76.11h95M22.5 81.39h95M22.5 86.67h95M22.5 91.95h95M22.5 97.23h95M22.5 102.51h95M22.5 107.79h95M22.5 113.07h95M22.5 118.35h95M22.5 123.62h95M22.5 128.9h95M22.5 134.18h95M22.5 139.46h95M22.5 144.74h95M22.5 150.02h95' stroke-opacity='.18'/%3E%3Crect x='1' y='0' width='137.9' height='183.9' stroke-opacity='.6' stroke-width='1.4'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
-html[data-palette="zima-blue"] .hero__grid { gap: 104px; }
-html[data-palette="zima-blue"] .hero__photo { margin: 70px 0; }
-html[data-palette="zima-blue"] .hero__photo figcaption { margin-top: 110px; }
 .hero__photo figcaption { margin-top: 22px; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
 
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -178,9 +172,6 @@ html[data-palette="zima-blue"] .hero__photo figcaption { margin-top: 110px; }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; gap: 40px; }
   .hero__photo { max-width: 260px; order: -1; }
-  html[data-palette="zima-blue"] .hero__grid { gap: 24px; }
-  html[data-palette="zima-blue"] .hero__photo { margin: 60px 0 0 62px; }
-  html[data-palette="zima-blue"] .hero__photo figcaption { margin-top: 96px; }
   .hero__motif { width: 260px; height: 260px; }
 }
 @media (max-width: 520px) { .hero__aff { flex-direction: column; align-items: flex-start; } .hero__about { font-size: 1.05rem; line-height: 1.75; } }
