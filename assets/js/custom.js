@@ -231,9 +231,9 @@
 
   /* ---------- hover sample: this page in miniature, in the hovered scheme ---------- */
   function sample(p) {
-    return '<div class="peek__bar"></div>' +
+    return '<div class="hero__tex"></div><div class="peek__bar"></div>' +
       '<div class="peek__nav"><span class="peek__logo"></span><i></i><i></i><i></i><i></i><em></em><em></em></div>' +
-      '<div class="peek__hero"><div class="hero__tex"></div><div class="peek__motif">' + icon(p) + '</div>' +
+      '<div class="peek__hero"><div class="peek__motif">' + icon(p) + '</div>' +
         '<div class="peek__text"><span class="peek__pill">[ ' + esc(tx().pill) + ' ]</span><b>' + esc(name(p)) + '</b><span>' + esc(alt(p) || p.src) + '</span>' +
         '<div class="peek__rule"></div><div class="peek__links"><i></i><i></i><i></i><i></i></div></div>' +
         '<div class="peek__photo"></div></div>' +
