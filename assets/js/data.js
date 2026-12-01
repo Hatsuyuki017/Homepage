@@ -125,8 +125,8 @@ window.AWARDS = [
 
 window.SKILLS = [
   { group: { en: 'Mathematics', zh: '数学' }, items: ['Math for AI', 'Statistical Modelling', 'Mathematical Modelling', 'Optimisation'] },
-  { group: { en: 'AI & CV', zh: 'AI 与计算机视觉' }, items: ['Computer Vision', 'Deep Learning', 'Large Language Models', 'Machine Learning'] },
-  { group: { en: 'Programming', zh: '编程' }, items: ['Python', 'C', 'C++', 'Linux', 'Git'] },
+  { group: { en: 'AI & CV', zh: 'AI 与计算机视觉' }, items: ['Computer Vision', 'Deep Learning', 'Large Language Models'] },
+  { group: { en: 'Programming', zh: '编程' }, items: ['Python', 'C', 'C++', 'MATLAB', 'Linux', 'Git'] },
   { group: { en: 'Joint Discipline', zh: '交叉学科' }, items: ['Oceanography', 'Aquatic Science', 'Bioinformatics'] },
   { group: { en: 'Languages', zh: '语言' }, items: ['Chinese (native)', 'English (C2)'] }
 ];
