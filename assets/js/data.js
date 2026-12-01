@@ -112,10 +112,12 @@ window.EXPERIENCE = [
 window.AWARDS = [
   { period: { en: 'Dec 2025', zh: '2025.12' },
     title: { en: 'Second Prize, Shandong Provincial Undergraduate Mathematics Competition', zh: '山东省大学生数学竞赛二等奖' },
-    issuer: { en: 'Shandong Provincial Organizing Committee', zh: '山东省竞赛组委会' } },
+    issuer: { en: 'Shandong Provincial Organizing Committee', zh: '山东省竞赛组委会' },
+    rate: { en: 'Award rate < 9%', zh: '获奖比例 < 9%' } },
   { period: { en: 'Nov 2025', zh: '2025.11' },
     title: { en: 'First Prize (Shandong Division), CUMCM', zh: '全国大学生数学建模竞赛山东赛区一等奖' },
-    issuer: { en: 'Shandong Provincial Organizing Committee', zh: '山东省竞赛组委会' } },
+    issuer: { en: 'Shandong Provincial Organizing Committee', zh: '山东省竞赛组委会' },
+    rate: { en: 'Award rate < 6%', zh: '获奖比例 < 6%' } },
   { period: { en: 'Nov 2025', zh: '2025.11' },
     title: { en: 'Third Class Scholarship', zh: '三等奖学金' },
     issuer: { en: 'Ocean University of China', zh: '中国海洋大学' } }
