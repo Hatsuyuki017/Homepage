@@ -150,7 +150,7 @@
     box.appendChild(el('p', 'tl__group mono', UI[lang]['grp.experience']));
     EXPERIENCE.forEach(function (e) { box.appendChild(row(t(e.period), e.tag, t(e.institution), [t(e.role)])); });
     box.appendChild(el('p', 'tl__group mono', UI[lang]['grp.honors']));
-    AWARDS.forEach(function (a) { box.appendChild(row(t(a.period), null, t(a.title), [t(a.issuer)])); });
+    AWARDS.forEach(function (a) { box.appendChild(row(t(a.period), null, t(a.title), [a.rate ? t(a.issuer) + ' · ' + t(a.rate) : t(a.issuer)])); });
   }
 
   function renderSkills() {
