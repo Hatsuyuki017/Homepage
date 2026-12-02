@@ -26,6 +26,9 @@ window.SITE = {
 /* News: dated milestones from the CV, newest first.
    type: research | paper | award | study */
 window.NEWS = [
+  { date: '2026-12', type: 'paper', highlight: true,
+    en: 'Paper published in Fishes (JCR Q1): “Contrasting Environmental Associations of Model-Derived Age-Group Indicators for Atlantic Bigeye Tuna”, Fishes 2026, 11(12), 708. Third author (second student author).',
+    zh: '论文在 Fishes（JCR Q1）正式见刊：“Contrasting Environmental Associations of Model-Derived Age-Group Indicators for Atlantic Bigeye Tuna”，Fishes 2026, 11(12), 708。本人为第三作者（学生第二作者）。' },
   { date: '2026-10', type: 'research', highlight: true,
     en: 'Started a new project on support coverage in sparse autoencoders.',
     zh: '开启新课题：稀疏自编码器中的支撑覆盖（support coverage）。' },
@@ -36,8 +39,8 @@ window.NEWS = [
     en: 'Began the Bachelor of Mathematics (Honours), Applied Mathematics, at Adelaide University.',
     zh: '开始在阿德莱德大学攻读数学荣誉学士（应用数学方向）。' },
   { date: '2026-07', type: 'paper',
-    en: 'Joint-discipline series on marine science and mathematical modelling: second-author paper in Fishes (JCR Q1); first-author manuscript on South Orkney krill transport finished.',
-    zh: '海洋科学与数学建模交叉研究系列：Fishes（JCR Q1）第二作者论文；南奥克尼群岛磷虾短期输运机制的第一作者稿件已完成。' },
+    en: 'Joint-discipline series on marine science and mathematical modelling: Atlantic bigeye tuna paper for Fishes (JCR Q1) as third author (second student author); first-author manuscript on South Orkney krill transport finished.',
+    zh: '海洋科学与数学建模交叉研究系列：大西洋大眼金枪鱼论文投稿 Fishes（JCR Q1），本人为第三作者（学生第二作者）；南奥克尼群岛磷虾短期输运机制的第一作者稿件已完成。' },
   { date: '2025-12', type: 'award',
     en: 'Second Prize, Shandong Provincial Undergraduate Mathematics Competition.',
     zh: '获山东省大学生数学竞赛二等奖。' },
@@ -66,9 +69,12 @@ window.RESEARCH = [
       en: 'How the Segment Anything Model (SAM) can be adapted for reliable medical image segmentation, starting with ultrasound. Built nnU-Net, SegFormer and SAM baselines on the BUSI dataset; evaluated DINO and USFM encoder replacements; independently implemented the Stable-SAM DSP/DRP plug-ins and robust training strategy, verified equivalence with the original method, and extended it to four frozen backbones: SAM, MedSAM, SAMUS and UltraSam.',
       zh: '研究如何让 Segment Anything Model（SAM）可靠地用于医学图像分割，首先聚焦超声影像。在 BUSI 数据集上搭建 nnU-Net、SegFormer 与 SAM 基线；评估 DINO 与 USFM 编码器替换的表现；独立实现 Stable-SAM 的 DSP/DRP 插件与鲁棒训练策略，验证与原方法等价，并扩展到 SAM、MedSAM、SAMUS、UltraSam 四个冻结主干。'
     } },
-  { kind: 'paper', status: { en: 'Journal paper', zh: '期刊论文' }, period: { en: 'Marine science series', zh: '海洋科学交叉系列' },
-    title: 'Model-conditioned age-group indicators and environmental associations of Atlantic bigeye tuna from commercial weight bins',
-    venue: { en: 'Fishes (JCR Q1) · second author', zh: 'Fishes（JCR Q1）· 第二作者' },
+  { kind: 'paper', status: { en: 'Published', zh: '已见刊' }, period: { en: 'Dec 2026', zh: '2026.12' },
+    title: 'Contrasting Environmental Associations of Model-Derived Age-Group Indicators for Atlantic Bigeye Tuna',
+    venue: { en: 'Fishes 2026, 11(12), 708 (JCR Q1) · third author (second student author)', zh: 'Fishes 2026, 11(12), 708（JCR Q1）· 第三作者（学生第二作者）' },
+    authors: ['Peng Lian', 'Haoran Yu', 'Junzhou Shang', 'Jingcheng Li', 'Lei Xu', 'Xiaomei Wang', 'Wenbo Yang'],
+    me: 'Junzhou Shang',
+    doi: '10.3390/fishes11120708',
     desc: {
       en: 'Part of the joint-discipline series on marine science and mathematical modelling with Assoc. Prof. Ruojun Zhang (Ocean University of China).',
       zh: '海洋科学与数学建模交叉研究系列的一部分，合作导师为中国海洋大学Ruojun Zhang 副教授。'
