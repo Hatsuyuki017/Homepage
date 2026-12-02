@@ -278,9 +278,14 @@ html[data-palette="zima-blue"] .hero__icon { display: block; }
 .entry__kind--paper { background: var(--ink); color: var(--surface); }
 .entry__kind--manuscript { background: var(--surface-3); }
 .entry__desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
-.entry__desc > p { overflow: hidden; margin: 0; color: var(--slate); font-size: 1rem; line-height: 1.75; }
+.entry__inner { overflow: hidden; min-height: 0; }
+.entry__inner > p { margin: 0; color: var(--slate); font-size: 1rem; line-height: 1.75; }
 .entry.is-open .entry__desc { grid-template-rows: 1fr; }
-.entry.is-open .entry__desc > p { margin-top: 14px; }
+.entry.is-open .entry__inner > p:first-child { margin-top: 14px; }
+.entry__inner > p + p { margin-top: 8px; }
+.entry__authors strong { color: var(--ink); font-weight: 600; }
+.entry__doi { font-size: .85rem; }
+.entry__doi a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 600px) { .entry { gap: 12px; } .entry__no { width: 30px; } .entry__title h3 { font-size: 1.25rem; } }
 
 /* ---------- background timeline ---------- */

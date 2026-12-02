@@ -116,7 +116,27 @@
       desc.setAttribute('aria-hidden', 'true');
       desc.inert = true;
       btn.setAttribute('aria-controls', desc.id);
-      desc.appendChild(el('p', null, t(r.desc)));
+      var inner = el('div', 'entry__inner');
+      desc.appendChild(inner);
+      if (r.authors) {
+        var au = el('p', 'entry__authors');
+        r.authors.forEach(function (name, k) {
+          if (k) au.appendChild(document.createTextNode(', '));
+          au.appendChild(name === r.me ? el('strong', null, name) : document.createTextNode(name));
+        });
+        inner.appendChild(au);
+      }
+      inner.appendChild(el('p', null, t(r.desc)));
+      if (r.doi) {
+        var dp = el('p', 'entry__doi mono');
+        var da = el('a', null, 'https://doi.org/' + r.doi);
+        da.href = 'https://doi.org/' + r.doi;
+        da.target = '_blank';
+        da.rel = 'noopener';
+        dp.appendChild(document.createTextNode('DOI: '));
+        dp.appendChild(da);
+        inner.appendChild(dp);
+      }
       body.appendChild(desc);
       btn.addEventListener('click', function () {
         var open = entry.classList.toggle('is-open');
