@@ -58,11 +58,11 @@ function typeInterests() {
 }
 
 const axes = [
-  {label:['Learning','表征学习'], title:['Recovering stable factors','恢复稳定因子'],
+  {label:['Representation Learning','表征学习'], title:['Recovering stable factors','恢复稳定因子'],
     question:['When the same factors occur together at different rates, what lets a sparse autoencoder still recover them? I study the role of support coverage in this problem.','当因子共现的频率改变时，稀疏自编码器如何仍然恢复这些因子？我研究支撑覆盖在其中的作用。'], work:'sparse'},
-  {label:['Vision','计算机视觉'], title:['Reliable medical segmentation','可靠的医学图像分割'],
+  {label:['Computer Vision','计算机视觉'], title:['Reliable medical segmentation','可靠的医学图像分割'],
     question:['How much does a segmentation change when the prompt changes? I use ultrasound images to study the sensitivity of SAM models and test ways to make their predictions more consistent.','提示发生变化时，分割结果会改变多少？我用超声影像研究 SAM 模型对提示的敏感性，并测试提高预测一致性的方法。'], work:'sam'},
-  {label:['Ecology','海洋生态'], title:['Modelling marine ecosystems','海洋生态系统建模'],
+  {label:['Oceanic Ecology','海洋生态'], title:['Modelling marine ecosystems','海洋生态系统建模'],
     question:['How do environmental conditions relate to different age groups of bigeye tuna? Alongside this work, I use mathematical models to study the short-term transport of krill around the South Orkney Islands.','环境条件与不同年龄组的大眼金枪鱼有何关联？我也用数学模型研究南奥克尼群岛周边磷虾的短期输运。'], work:'tuna'}
 ];
 function selectAxis(index, focus = false) {
